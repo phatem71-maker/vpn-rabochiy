@@ -1,65 +1,214 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import { Hero } from "@/components/Hero";
+import { RatingCard } from "@/components/RatingCard";
+import { ServiceReview } from "@/components/ServiceReview";
+import { ComparisonTable } from "@/components/ComparisonTable";
+import { Faq, type FaqItem } from "@/components/Faq";
+import { SectionContent } from "@/components/SectionContent";
+import { JsonLd } from "@/components/JsonLd";
+import { CtaButton } from "@/components/CtaButton";
+import { SERVICES } from "@/lib/services";
+import { SITE } from "@/lib/site";
+import {
+  articleJsonLd,
+  faqJsonLd,
+  itemListJsonLd,
+  breadcrumbJsonLd,
+} from "@/lib/seo";
 
-export default function Home() {
+const TITLE = `Лучшие VPN ${SITE.year} в России — рабочие сервисы для iPhone, Android и ПК`;
+const DESCRIPTION = `Рейтинг рабочих VPN в России ${SITE.year}. Тестируем на МТС, Билайн, Мегафон и Ростелеком. Выбор редакции — ${SITE.name}: VLESS Reality, оплата картой РФ, безлимит.`;
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: "/" },
+};
+
+const FAQ_ITEMS: FaqItem[] = [
+  {
+    q: `Какой VPN рабочий в России в ${SITE.year} году?`,
+    a: `В ${SITE.year} году лучше всего работают VPN на протоколе VLESS Reality — он маскирует трафик под обычный HTTPS и сложно блокируется DPI. Наш выбор — ${SITE.name}: тестируем на МТС, Билайн, Мегафоне и Ростелекоме, скорость до 10 Гбит/с, оплата картой РФ. Триал на день — без привязки карты.`,
+  },
+  {
+    q: "Можно ли оплатить VPN российской картой?",
+    a: `Да. ${SITE.name} принимает оплату картой РФ, через СБП, USDT и TON. Большинство зарубежных сервисов оплату из России больше не принимают — это одна из главных причин, почему стоит выбирать сервис с локальной оплатой.`,
+  },
+  {
+    q: "Чем VLESS Reality лучше WireGuard и OpenVPN?",
+    a: `WireGuard и OpenVPN определяются провайдерскими DPI как «VPN-трафик» и блокируются. VLESS Reality маскируется под TLS 1.3 рукопожатие реального сайта и проходит через любые фильтры. Это причина, по которой он стабильно работает в РФ в ${SITE.year}.`,
+  },
+  {
+    q: "Сколько стоит ART VPN?",
+    a: `Тарифы ART VPN: 1 месяц — 150 ₽, 6 месяцев — 750 ₽ (125 ₽/мес), 12 месяцев — 1290 ₽ (107 ₽/мес). На все тарифы — безлимитный трафик и до 5 устройств одновременно. Триал — 1 день / 1 ГБ бесплатно, без карты.`,
+  },
+  {
+    q: "Безопасно ли пользоваться VPN?",
+    a: `Безопасно, если сервис не ведёт логи и юрисдикция не обязывает их хранить. ${SITE.name} работает по политике no-logs и зарегистрирован в Нидерландах. На уровне протокола трафик зашифрован TLS 1.3 + uTLS — расшифровать его в реальном времени невозможно.`,
+  },
+  {
+    q: "Сколько устройств можно подключить?",
+    a: `На любом тарифе ${SITE.name} — до 5 одновременных подключений. Один аккаунт подходит для смартфона, ноутбука, рабочего ПК, планшета и телевизора одновременно.`,
+  },
+  {
+    q: "Что делать, если VPN не подключается?",
+    a: `Сначала проверьте интернет без VPN. Затем — переключите сервер на другой регион (Нидерланды → Швейцария или наоборот). Если проблема осталась, переустановите конфигурацию через QR-код или напишите в поддержку @artvpn_help — отвечают круглосуточно.`,
+  },
+];
+
+const PAGE_URL = `${SITE.url}/`;
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <JsonLd
+        data={[
+          articleJsonLd({
+            url: PAGE_URL,
+            headline: TITLE,
+            description: DESCRIPTION,
+          }),
+          itemListJsonLd(SERVICES, PAGE_URL),
+          faqJsonLd(FAQ_ITEMS),
+          breadcrumbJsonLd([{ name: "Главная", url: PAGE_URL }]),
+        ]}
+      />
+
+      <Hero
+        eyebrow={`Обновлено в ${SITE.year}`}
+        title={`Лучшие VPN ${SITE.year} в России — рабочие сервисы для iPhone, Android и ПК`}
+        intro={`Команда ${SITE.name} протестировала 6 популярных VPN-сервисов на четырёх крупнейших операторах России — МТС, Билайн, Мегафон и Ростелеком. Ниже — честный рейтинг с реальными плюсами, минусами, ценами и инструкциями.`}
+      />
+
+      <div className="mx-auto max-w-6xl px-4 md:px-6 py-12 md:py-16 space-y-16">
+        <section id="rating" className="scroll-mt-20">
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
+            Топ-{SERVICES.length} VPN для России в {SITE.year}
+          </h2>
+          <p className="mt-3 max-w-3xl text-zinc-700">
+            Места распределены по итогам реальных замеров: стабильность подключения у 4 операторов, скорость, пинг до Европы, доступность оплаты из РФ и качество поддержки.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          <div className="mt-8 grid gap-5">
+            {SERVICES.map((s) => (
+              <RatingCard key={s.slug} service={s} />
+            ))}
+          </div>
+        </section>
+
+        <section id="compare" className="scroll-mt-20">
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
+            Сравнительная таблица
+          </h2>
+          <p className="mt-3 text-zinc-700">
+            Все ключевые параметры — в одной таблице. Кликабельные имена ведут к подробному обзору ниже.
+          </p>
+          <div className="mt-6">
+            <ComparisonTable services={SERVICES} />
+          </div>
+        </section>
+
+        <SectionContent
+          id="how-to-choose"
+          title={`Как выбрать VPN в России в ${SITE.year} году`}
+          intro="6 критериев, на которые имеет смысл смотреть в первую очередь — особенно если до этого вы пользовались бесплатными VPN или сервисами «по подписке родителей»."
+          blocks={[
+            {
+              heading: "1. Современный протокол с обходом DPI",
+              paragraphs: [
+                "С 2024 года Роскомнадзор и операторы научились распознавать WireGuard, OpenVPN и IKEv2. Эти протоколы блокируются на уровне DPI — VPN либо не подключается, либо разрывается через 1–2 минуты.",
+                "Стабильно работают только маскирующиеся протоколы: VLESS Reality, Shadowsocks 2022, AmneziaWG. ART VPN использует VLESS Reality + uTLS — это самая надёжная комбинация на 2026 год.",
+              ],
+            },
+            {
+              heading: "2. Оплата российской картой и через СБП",
+              paragraphs: [
+                "PayPal, Stripe, Apple Pay у иностранных VPN не работают для пользователей из РФ. Реальный выбор — сервисы с интеграцией СБП, российских эквайеров и крипты.",
+              ],
+            },
+            {
+              heading: "3. Серверы рядом — низкий пинг",
+              paragraphs: [
+                "Для видеозвонков и игр пинг до сервера должен быть 30–60 мс. Это значит, что серверы должны быть в Нидерландах, Германии, Финляндии или Швейцарии. Сервера в США добавляют 100–150 мс задержки.",
+              ],
+            },
+            {
+              heading: "4. Kill Switch и DNS-leak protection",
+              paragraphs: [
+                "Если VPN-туннель внезапно отвалился, без Kill Switch ваш трафик пойдёт через провайдера в открытом виде. Современные клиенты (Hiddify, Streisand, v2rayNG) умеют это.",
+              ],
+            },
+            {
+              heading: "5. Политика логов и юрисдикция",
+              paragraphs: [
+                "Идеально — no-logs + юрисдикция вне 14-Eyes (Нидерланды, Швейцария, Сейшелы, Британские Виргинские острова). Если в сервисе требуют паспорт или номер телефона — это красный флаг.",
+              ],
+            },
+            {
+              heading: "6. Бесплатный триал без карты",
+              paragraphs: [
+                "Не платите вперёд. Хороший сервис даст попробовать без привязки карты — у ART VPN это 1 день / 1 ГБ. Если за это время не работает — возврат не понадобится.",
+              ],
+            },
+          ]}
+        />
+
+        <section id="reviews" className="scroll-mt-20">
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
+            Подробные обзоры сервисов
+          </h2>
+          <p className="mt-3 text-zinc-700">
+            Полные параметры, плюсы и минусы каждого VPN из рейтинга.
+          </p>
+          <div className="mt-6 space-y-6">
+            {SERVICES.map((s) => (
+              <ServiceReview key={s.slug} service={s} />
+            ))}
+          </div>
+        </section>
+
+        <section className="rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-6 md:p-10">
+          <div className="grid gap-6 md:grid-cols-[1.4fr_1fr] md:items-center">
+            <div>
+              <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
+                Готовы начать? Попробуйте {SITE.name} бесплатно
+              </h2>
+              <p className="mt-3 text-zinc-700">
+                {SITE.pricing.trial}. Подключение в один тап через QR. Без рекламы и слежки. Если что-то не подойдёт — напишите в Telegram, отвечаем 24/7.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <CtaButton href={SITE.ctaPrimary.href} size="lg" external>
+                  {SITE.ctaPrimary.label} →
+                </CtaButton>
+                <CtaButton href={SITE.ctaSecondary.href} size="lg" variant="ghost" external>
+                  {SITE.ctaSecondary.label}
+                </CtaButton>
+              </div>
+            </div>
+            <div className="rounded-2xl bg-white p-5 shadow-sm">
+              <div className="text-sm font-semibold text-zinc-500">Тарифы</div>
+              <ul className="mt-3 divide-y divide-zinc-100">
+                {Object.entries(SITE.pricing).slice(0, 3).map(([k, v]) => {
+                  if (typeof v === "string") return null;
+                  return (
+                    <li key={k} className="flex items-baseline justify-between py-2">
+                      <span className="text-zinc-700">{v.label}</span>
+                      <span className="font-semibold text-zinc-900">
+                        {v.price} ₽{" "}
+                        <span className="text-xs font-normal text-zinc-500">
+                          ({v.perMonth} ₽/мес)
+                        </span>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <Faq items={FAQ_ITEMS} />
+      </div>
+    </>
   );
 }
