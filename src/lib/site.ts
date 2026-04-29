@@ -1,7 +1,7 @@
 export const SITE = {
   name: "ART VPN",
-  domain: "artvpn.pro",
-  url: "https://artvpn.pro",
+  domain: "vpn-rabochiy.vercel.app",
+  url: "https://vpn-rabochiy.vercel.app",
   tagline: "Приватный VPN, который быстрее других",
   shortDescription:
     "Стабильный VPN для России: VLESS Reality, серверы в ЕС, оплата картой РФ и СБП.",
@@ -29,28 +29,47 @@ export const SITE = {
 
 export const NAV = [
   { href: "/", label: "Главная" },
-  { href: "/vpn-dlya-iphone/", label: "VPN для iPhone" },
-  { href: "/vpn-dlya-android/", label: "VPN для Android" },
-  { href: "/#faq", label: "FAQ" },
+  { href: "/rabochie-vpn/", label: "Рабочие VPN" },
+  { href: "/vpn-dlya-telefona/", label: "VPN для телефона" },
+  { href: "/vpn-dlya-iphone/", label: "iPhone" },
+  { href: "/vpn-dlya-android/", label: "Android" },
 ] as const;
 
 export const PAGES = [
   {
     path: "/",
-    title: `Лучшие VPN ${2026} в России — рабочие сервисы для iPhone, Android и ПК`,
+    title: `Лучшие VPN ${2026} для России — рабочий рейтинг`,
     description:
-      "Рейтинг рабочих VPN в России 2026. Тестируем на МТС, Билайн, Мегафон и Ростелеком. Выбор редакции — ART VPN: VLESS Reality, оплата картой РФ, безлимит.",
+      "Рейтинг рабочих VPN в России 2026. Тестируем на МТС, Билайн, Мегафоне и Ростелекоме. Выбор редакции — ART VPN: VLESS Reality, оплата картой РФ, безлимит.",
+  },
+  {
+    path: "/rabochie-vpn/",
+    title: `Рабочие VPN ${2026} в России — топ сервисов`,
+    description:
+      "Какие VPN реально работают в России в 2026. 6 сервисов протестированы на МТС, Билайн, Мегафоне и Ростелекоме. Цены, протоколы, оплата российской картой.",
+  },
+  {
+    path: "/rabochiy-vpn/",
+    title: `Рабочий VPN ${2026} — какой выбрать в России`,
+    description:
+      "Рабочий VPN в России 2026 — это VLESS Reality + сервер в ЕС + оплата картой РФ. Разбираем, по каким признакам отличить рабочий сервис от нерабочего.",
+  },
+  {
+    path: "/vpn-dlya-telefona/",
+    title: `VPN для телефона ${2026} — iOS и Android`,
+    description:
+      "Какой VPN поставить на смартфон в 2026 — рейтинг для iPhone и Android, какой клиент выбрать (V2Box, Hiddify, V2RayNG, Shadowrocket), пошаговая установка.",
   },
   {
     path: "/vpn-dlya-iphone/",
-    title: `Лучшие VPN для iPhone ${2026} — рабочие сервисы на iOS в России`,
+    title: `VPN для iPhone ${2026} в России — рейтинг`,
     description:
-      "Какой VPN установить на iPhone в 2026 году в России. Рейтинг 6 сервисов, инструкция установки на iOS без App Store, как сменить регион Apple ID.",
+      "Какой VPN установить на iPhone в 2026 году в России. Рейтинг 6 сервисов, инструкция установки на iOS, как сменить регион Apple ID.",
   },
   {
     path: "/vpn-dlya-android/",
-    title: `Лучшие VPN для Android ${2026} — рабочие сервисы на телефоне`,
+    title: `VPN для Android ${2026} в России — рейтинг`,
     description:
-      "Топ рабочих VPN для Android в России 2026. Установка APK и из Google Play, настройка V2RayNG / Hiddify, обход блокировок YouTube и Telegram.",
+      "Топ рабочих VPN для Android в России 2026. Установка APK и из Google Play, настройка V2RayNG и Hiddify, советы по доступу к зарубежным сервисам.",
   },
 ] as const;

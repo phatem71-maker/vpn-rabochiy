@@ -4,6 +4,7 @@ import { RatingCard } from "@/components/RatingCard";
 import { ServiceReview } from "@/components/ServiceReview";
 import { ComparisonTable } from "@/components/ComparisonTable";
 import { Faq, type FaqItem } from "@/components/Faq";
+import { RelatedPages } from "@/components/RelatedPages";
 import { SectionContent } from "@/components/SectionContent";
 import { JsonLd } from "@/components/JsonLd";
 import { CtaButton } from "@/components/CtaButton";
@@ -16,7 +17,7 @@ import {
   breadcrumbJsonLd,
 } from "@/lib/seo";
 
-const TITLE = `Лучшие VPN ${SITE.year} в России — рабочие сервисы для iPhone, Android и ПК`;
+const TITLE = `Лучшие VPN ${SITE.year} для России — рабочий рейтинг`;
 const DESCRIPTION = `Рейтинг рабочих VPN в России ${SITE.year}. Тестируем на МТС, Билайн, Мегафон и Ростелеком. Выбор редакции — ${SITE.name}: VLESS Reality, оплата картой РФ, безлимит.`;
 
 export const metadata: Metadata = {
@@ -206,6 +207,8 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <RelatedPages exclude="/" />
 
         <Faq items={FAQ_ITEMS} />
       </div>

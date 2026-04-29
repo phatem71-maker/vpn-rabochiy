@@ -1,4 +1,4 @@
-type Block = { heading?: string; paragraphs: string[]; bullets?: string[] };
+type Block = { heading?: string; paragraphs?: string[]; bullets?: string[] };
 
 export function SectionContent({
   id,
@@ -22,7 +22,7 @@ export function SectionContent({
               {b.heading}
             </h3>
           )}
-          {b.paragraphs.map((p, j) => (
+          {b.paragraphs?.map((p, j) => (
             <p key={j} className="mt-2 text-zinc-700 leading-relaxed">
               {p}
             </p>

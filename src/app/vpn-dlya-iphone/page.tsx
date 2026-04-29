@@ -4,6 +4,7 @@ import { RatingCard } from "@/components/RatingCard";
 import { ServiceReview } from "@/components/ServiceReview";
 import { ComparisonTable } from "@/components/ComparisonTable";
 import { Faq, type FaqItem } from "@/components/Faq";
+import { RelatedPages } from "@/components/RelatedPages";
 import { HowToList } from "@/components/HowToList";
 import { SectionContent } from "@/components/SectionContent";
 import { JsonLd } from "@/components/JsonLd";
@@ -17,8 +18,8 @@ import {
   breadcrumbJsonLd,
 } from "@/lib/seo";
 
-const TITLE = `Лучшие VPN для iPhone ${SITE.year} — рабочие сервисы на iOS в России`;
-const DESCRIPTION = `Какой VPN установить на iPhone в ${SITE.year} году. Рейтинг 6 рабочих сервисов, инструкция установки на iOS без App Store, как сменить регион Apple ID.`;
+const TITLE = `VPN для iPhone ${SITE.year} в России — рейтинг`;
+const DESCRIPTION = `Какой VPN установить на iPhone в ${SITE.year} году в России. Рейтинг 6 рабочих сервисов, инструкция установки на iOS, как сменить регион Apple ID.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -201,6 +202,8 @@ export default function IphonePage() {
             </div>
           </div>
         </section>
+
+        <RelatedPages exclude="/vpn-dlya-iphone/" />
 
         <Faq items={FAQ_ITEMS} />
       </div>

@@ -4,6 +4,7 @@ import { RatingCard } from "@/components/RatingCard";
 import { ServiceReview } from "@/components/ServiceReview";
 import { ComparisonTable } from "@/components/ComparisonTable";
 import { Faq, type FaqItem } from "@/components/Faq";
+import { RelatedPages } from "@/components/RelatedPages";
 import { HowToList } from "@/components/HowToList";
 import { SectionContent } from "@/components/SectionContent";
 import { JsonLd } from "@/components/JsonLd";
@@ -17,8 +18,8 @@ import {
   breadcrumbJsonLd,
 } from "@/lib/seo";
 
-const TITLE = `Лучшие VPN для Android ${SITE.year} — рабочие сервисы на телефоне в России`;
-const DESCRIPTION = `Топ рабочих VPN для Android в России ${SITE.year}. Установка APK и из Google Play, настройка V2RayNG / Hiddify, обход блокировок YouTube и Telegram.`;
+const TITLE = `VPN для Android ${SITE.year} в России — рейтинг`;
+const DESCRIPTION = `Топ рабочих VPN для Android в России ${SITE.year}. Установка APK и из Google Play, настройка V2RayNG и Hiddify, советы по доступу к зарубежным сервисам.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -201,6 +202,8 @@ export default function AndroidPage() {
             </div>
           </div>
         </section>
+
+        <RelatedPages exclude="/vpn-dlya-android/" />
 
         <Faq items={FAQ_ITEMS} />
       </div>
